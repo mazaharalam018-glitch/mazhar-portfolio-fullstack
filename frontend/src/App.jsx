@@ -1,0 +1,10 @@
+import Navbar from './components/Navbar'
+import Hero from './sections/Hero'
+import About from './sections/About'
+import Skills from './sections/Skills'
+import Projects from './sections/Projects'
+import Services from './sections/Services'
+import Contact from './sections/Contact'
+import Footer from './sections/Footer'
+import { motion } from 'framer-motion'
+export default function App(){return <div className="site"><div className="grid-bg" aria-hidden="true"/><div className="ambient ambient-a"/><div className="ambient ambient-b"/><Navbar/><main><Hero/><About/><Skills/><Projects/><Services/><Contact/></main><Footer/><motion.div className="scroll-progress" initial={{scaleX:0}} animate={{scaleX:1}} transition={{duration:1.4}}/></div>}

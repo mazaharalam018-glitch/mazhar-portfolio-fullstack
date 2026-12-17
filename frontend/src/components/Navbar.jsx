@@ -1,0 +1,5 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
+const links=['Home','About','Skills','Projects','Services','Contact']
+export default function Navbar(){const [open,setOpen]=useState(false);const go=(name)=>{document.getElementById(name.toLowerCase())?.scrollIntoView({behavior:'smooth'});setOpen(false)};return <motion.header initial={{y:-35,opacity:0}} animate={{y:0,opacity:1}} className="nav-shell"><a className="brand" href="#home" onClick={e=>{e.preventDefault();go('Home')}}><span className="brand-mark">M<span>A</span></span><span><b>Mazhar Alam</b><small>Full Stack Developer</small></span></a><nav className={`nav-links ${open?'show':''}`}>{links.map((l,i)=><button key={l} onClick={()=>go(l)} className={i===0?'nav-active':''}>{l}</button>)}</nav><button className="nav-cta" onClick={()=>go('Contact')}>Let's Talk <ArrowUpRight size={16}/></button><button className="mobile-menu" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button></motion.header>}
