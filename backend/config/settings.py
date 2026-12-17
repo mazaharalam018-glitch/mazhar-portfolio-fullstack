@@ -51,8 +51,11 @@ INSTALLED_APPS = [
 
     "rest_framework",
     "corsheaders",
+    "cloudinary_storage",
+    "cloudinary",
 
     "portfolio",
+
 ]
 
 
@@ -224,9 +227,16 @@ CSRF_TRUSTED_ORIGINS = [
 # STATIC AND MEDIA STORAGE
 # =====================================================
 
+CLOUDINARY_STORAGE = {
+    "CLOUD_NAME": os.getenv("CLOUDINARY_CLOUD_NAME"),
+    "API_KEY": os.getenv("918583132386849"),
+    "API_SECRET": os.getenv("YdoaV6mRQ-euA1Ic5GlMTZPKBYM"),
+    "SECURE": True,
+}
+
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
