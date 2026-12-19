@@ -229,8 +229,8 @@ CSRF_TRUSTED_ORIGINS = [
 
 CLOUDINARY_STORAGE = {
     "CLOUD_NAME": os.getenv("CLOUDINARY_CLOUD_NAME"),
-    "API_KEY": os.getenv("918583132386849"),
-    "API_SECRET": os.getenv("YdoaV6mRQ-euA1Ic5GlMTZPKBYM"),
+    "API_KEY": os.getenv("CLOUDINARY_API_KEY"),
+    "API_SECRET": os.getenv("CLOUDINARY_API_SECRET"),
     "SECURE": True,
 }
 
